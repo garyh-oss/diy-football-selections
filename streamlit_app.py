@@ -25,7 +25,7 @@ st.set_page_config(
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 # Default winter league source buckets (editable in the app's Settings expander)
-DEFAULT_MAIN_DIVS = ["E0", "E1", "D1", "I1", "SP1", "F1"]
+DEFAULT_MAIN_DIVS = ["E0", "D1"]
 DEFAULT_ALT_DIVS = [
     "E2", "E3", "EC", "SC0", "SC1",
     "D2", "I2", "SP2", "F2",
