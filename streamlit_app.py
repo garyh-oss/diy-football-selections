@@ -138,7 +138,7 @@ def fetch_live_fixtures_and_stats(main_divs, alt_divs):
 
 
 # ==============================================================================
-# 2. FILE / GOOGLE DRIVE LOADER (SUPPORTS DIY LEDGER & FTS POWERBUILDER XLSX)
+# 2. FILE / GOOGLE DRIVE LOADER (SUPPORTS DIY LEDGER & UPLOADED XLSX)
 # ==============================================================================
 def normalize_gdrive_url(url):
     url = url.strip()
@@ -160,10 +160,10 @@ def parse_uploaded_workbook(file_bytes, filename):
     sheet = "Sheet1" if "Sheet1" in xls.sheet_names else xls.sheet_names[0]
     df = pd.read_excel(xls, sheet_name=sheet)
 
-    # Detect FTS PowerBuilder Updater layout (44+ columns with Home8 / Draw20)
+    # Detect wide workbook layout (44+ columns with Home8 / Draw20)
     cols_lower = {str(c).strip().lower() for c in df.columns}
     if df.shape[1] >= 40 and ("home8" in cols_lower or "draw20" in cols_lower):
-        return "FTS_PB", df
+        return "WIDE_WB", df
     return "DIY", df
 
 
@@ -184,7 +184,7 @@ def run_diy_filters(df, af_min_odds, af_max_odds, af_min_diff, af_max_sotr, ht_m
     c_ho = pick_col(["Home Odds", "AvgH", "B365H", "Home"])
     c_do = pick_col(["Draw Odds", "AvgD", "B365D", "Draw"])
     c_ao = pick_col(["Away Odds", "AvgA", "B365A", "Away"])
-    c_diff = pick_col(["FTS Away Difference", "Strength Diff", "Elo Diff", "Away Diff"])
+    c_diff = pick_col(["Strength Diff", "Elo Diff", "Away Diff"])
     c_sotr = pick_col(["Away SoTR", "Away_SoTR", "SoTR_A"])
     c_date = pick_col(["Date", "Match Date"])
     c_time = pick_col(["Time", "KO"])
@@ -234,17 +234,55 @@ def run_diy_filters(df, af_min_odds, af_max_odds, af_min_diff, af_max_sotr, ht_m
     )
     ht_df = std[ht_mask].copy()
     ht_df["Strategy"] = "MAIN HT CS Lay"
-    ht_df["Target Market"] = "Half Time Correct Score"
-    ht_df["Target Selection"] = "Any Other / 0-0 / 1-0"
+    ht_df["Target Market"] = "Correct Score (Lay HT Score)"
+    ht_df["Target Selection"] = "Current Score at HT"
     ht_df["Key Odds"] = ht_df["Home Odds"]
 
     combined = pd.concat([af_df, ht_df], ignore_index=True)
     return combined, len(std)
 
 
-def run_fts_pb_filters(df):
-    """Apply LTD and Lay Unders filters on an uploaded FTS PowerBuilder .xlsx."""
-    # Positional indices matching Excel columns C(2), D(3), E(4), F(5), G(6), T(19), U(20), V(21), W(22), X(23), AC(28), AI(34), AM(38), AN(39), AR(43)
+def format_live_ltd_rows(ltd_display, raw_df):
+    """Map ltd_engine output into the unified selections DataFrame schema."""
+    if ltd_display.empty:
+        return pd.DataFrame()
+
+    away_odds_map = {}
+    if not raw_df.empty and {"Home", "Away", "Away Odds"}.issubset(raw_df.columns):
+        for _, r in raw_df.iterrows():
+            away_odds_map[(str(r["Home"]).strip(), str(r["Away"]).strip())] = r["Away Odds"]
+
+    ltd_df = pd.DataFrame({
+        "Date": ltd_display["Date"].astype(str).str.strip(),
+        "Time": ltd_display["Time"].astype(str).str.strip(),
+        "League": ltd_display["Div"].map(lambda d: DIV_NAMES.get(str(d).strip(), str(d).strip())),
+        "Source": "LTD_11",
+        "Home": ltd_display["Home"].astype(str).str.strip(),
+        "Away": ltd_display["Away"].astype(str).str.strip(),
+        "Fixture": ltd_display["Home"].astype(str).str.strip() + " v " + ltd_display["Away"].astype(str).str.strip(),
+        "Home Odds": pd.to_numeric(ltd_display["Odd_H"], errors="coerce"),
+        "Draw Odds": pd.to_numeric(ltd_display["Odd_D"], errors="coerce"),
+        "Away Odds": [
+            away_odds_map.get((str(h).strip(), str(a).strip()), np.nan)
+            for h, a in zip(ltd_display["Home"], ltd_display["Away"])
+        ],
+        "Strength Diff": np.nan,
+        "Away SoTR": np.nan,
+        "H_Col": ltd_display["H_Col"],
+        "A_Col": ltd_display["A_Col"],
+        "DIY_AN": pd.to_numeric(ltd_display["DIY_AN"], errors="coerce"),
+        "SoTR_Diff": pd.to_numeric(ltd_display["SoTR_Diff"], errors="coerce"),
+        "Est_Stake": pd.to_numeric(ltd_display["Est_Stake"], errors="coerce"),
+        "Strategy": "LTD",
+        "Target Market": "Match Odds (Lay Draw)",
+        "Target Selection": "The Draw",
+        "Key Odds": pd.to_numeric(ltd_display["Odd_D"], errors="coerce"),
+    })
+    return ltd_df
+
+
+def run_wide_wb_filters(df):
+    """Apply LTD filter on an uploaded wide-format workbook .xlsx."""
     unplayed = df[df.iloc[:, 43].isna() | (df.iloc[:, 43].astype(str).str.strip() == "")].copy()
     lg = unplayed.iloc[:, 4].astype(str).str.strip()
     t_col = unplayed.iloc[:, 19].astype(str).str.strip()
@@ -252,9 +290,7 @@ def run_fts_pb_filters(df):
     v_num = pd.to_numeric(unplayed.iloc[:, 21], errors="coerce")
     w_num = pd.to_numeric(unplayed.iloc[:, 22], errors="coerce")
     x_num = pd.to_numeric(unplayed.iloc[:, 23], errors="coerce")
-    ac_num = pd.to_numeric(unplayed.iloc[:, 28], errors="coerce")
     ai_num = pd.to_numeric(unplayed.iloc[:, 34], errors="coerce")
-    am_num = pd.to_numeric(unplayed.iloc[:, 38], errors="coerce")
     an_num = pd.to_numeric(unplayed.iloc[:, 39], errors="coerce")
 
     base = pd.DataFrame({
@@ -263,7 +299,7 @@ def run_fts_pb_filters(df):
         "League": lg,
         "Home": unplayed.iloc[:, 5].astype(str).str.strip(),
         "Away": unplayed.iloc[:, 6].astype(str).str.strip(),
-        "Home Odds": pd.to_numeric(unplayed.iloc[:, 21], errors="coerce"),
+        "Home Odds": v_num,
         "Draw Odds": w_num,
         "Away Odds": x_num,
         "Strength Diff": ai_num,
@@ -284,22 +320,11 @@ def run_fts_pb_filters(df):
     ltd_df["Target Selection"] = "The Draw"
     ltd_df["Key Odds"] = ltd_df["Draw Odds"]
 
-    lu_mask = (
-        lg.isin(["Dutch Eredivisie", "German Bundesliga", "German Bundesliga 2"])
-        & (w_num >= 3.86) & (w_num <= 4.2)
-        & (x_num >= 1.94) & (x_num <= 7.5)
-        & (ac_num > -20)
-        & ((ai_num >= 60) | (ai_num <= 19))
-        & (am_num <= 7)
-        & (an_num >= -1.99) & (an_num <= 11)
-    )
-    lu_df = base[lu_mask].copy()
-    lu_df["Strategy"] = "Lay Unders"
-    lu_df["Target Market"] = "Over/Under 2.5 Goals"
-    lu_df["Target Selection"] = "Under 2.5 Goals"
-    lu_df["Key Odds"] = lu_df["Draw Odds"]
+    return ltd_df, len(unplayed)
 
-    return pd.concat([ltd_df, lu_df], ignore_index=True), len(unplayed)
+
+def fmt_odd(val):
+    return f"{float(val):.2f}" if pd.notna(val) else "-"
 
 
 @st.cache_data
@@ -318,6 +343,7 @@ with hdr2:
     st.write("")
     if st.button("🔄 Refresh Live Feed", use_container_width=True):
         fetch_live_fixtures_and_stats.clear()
+        load_current_season_and_fixtures.clear()
         st.rerun()
 
 data_mode = st.radio(
@@ -328,17 +354,22 @@ data_mode = st.radio(
 
 # Strategy Threshold Settings
 with st.expander("Strategy Rules & League Buckets", expanded=False):
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns(3)
     with c1:
-        st.markdown("**Away Fade Rules (`Source = ALTERNATE`)**")
+        st.markdown("**Away Fade (`Source = ALTERNATE`)**")
         af_odds_rng = st.slider("Away Odds Range", 2.0, 25.0, (5.0, 15.0), 0.5)
         af_min_diff = st.number_input("Min Strength / Elo Diff", value=10.0, step=1.0)
         af_max_sotr = st.number_input("Max Away SoTR", value=0.50, min_value=0.0, max_value=1.0, step=0.05)
     with c2:
-        st.markdown("**MAIN HT CS Lay Rules (`Source = MAIN`)**")
+        st.markdown("**MAIN HT CS Lay (`Source = MAIN`)**")
         ht_odds_rng = st.slider("Home Odds Range", 1.2, 6.0, (2.0, 3.5), 0.1)
         main_divs = st.multiselect("MAIN Leagues", options=list(DIV_NAMES.keys()), default=DEFAULT_MAIN_DIVS)
         alt_divs = st.multiselect("ALTERNATE Leagues", options=list(DIV_NAMES.keys()), default=DEFAULT_ALT_DIVS)
+    with c3:
+        st.markdown("**Lay the Draw — LTD (11-League Calibrated)**")
+        enable_ltd = st.checkbox("Include Live LTD Qualifiers", value=True)
+        ltd_liability = st.number_input("LTD Fixed Liability (£)", value=8.0, min_value=1.0, step=1.0)
+        st.caption("Fixed rules: 11 leagues · Home Amber/Green · Away Amber · Odd_H <= 2.80 · 3.50 < Odd_D <= 6.00 · DIY_AN > -3.0 · SoTR_Diff >= 0.10")
 
 # Load Data Based on Selected Mode
 selections_df = pd.DataFrame()
@@ -347,16 +378,29 @@ total_scanned = 0
 if data_mode == "Live Auto-Fetch (football-data.co.uk)":
     with st.spinner("Pulling upcoming fixtures & rolling SoTR stats..."):
         raw_df = fetch_live_fixtures_and_stats(main_divs, alt_divs)
-    if raw_df.empty:
+
+    if not raw_df.empty:
+        selections_df, total_scanned = run_diy_filters(
+            raw_df, af_odds_rng[0], af_odds_rng[1], af_min_diff, af_max_sotr, ht_odds_rng[0], ht_odds_rng[1]
+        )
+
+    if enable_ltd:
+        with st.spinner("Calculating 9-season Elo & SoTR state for LTD..."):
+            ltd_display, _ = get_ltd_qualifiers(liability=ltd_liability)
+        ltd_rows = format_live_ltd_rows(ltd_display, raw_df)
+        if not ltd_rows.empty:
+            if selections_df.empty:
+                selections_df = ltd_rows
+            else:
+                selections_df = pd.concat([selections_df, ltd_rows], ignore_index=True)
+
+    if raw_df.empty and selections_df.empty:
         st.warning("No upcoming fixtures returned right now. Try uploading a file or refreshing later.")
         st.stop()
-    selections_df, total_scanned = run_diy_filters(
-        raw_df, af_odds_rng[0], af_odds_rng[1], af_min_diff, af_max_sotr, ht_odds_rng[0], ht_odds_rng[1]
-    )
 else:
     u1, u2 = st.columns(2)
     with u1:
-        uploaded = st.file_uploader("Upload DIY Ledger or FTS Workbook", type=["csv", "xlsx"])
+        uploaded = st.file_uploader("Upload DIY Ledger or Workbook", type=["csv", "xlsx"])
     with u2:
         gdrive_url = st.text_input("Or paste Google Drive / Google Sheets share link")
 
@@ -377,8 +421,8 @@ else:
         st.stop()
 
     schema_type, parsed_df = parse_uploaded_workbook(file_bytes, fname)
-    if schema_type == "FTS_PB":
-        selections_df, total_scanned = run_fts_pb_filters(parsed_df)
+    if schema_type == "WIDE_WB":
+        selections_df, total_scanned = run_wide_wb_filters(parsed_df)
     else:
         selections_df, total_scanned = run_diy_filters(
             parsed_df, af_odds_rng[0], af_odds_rng[1], af_min_diff, af_max_sotr, ht_odds_rng[0], ht_odds_rng[1]
@@ -408,7 +452,15 @@ strat_filter = st.multiselect(
 view_df = selections_df[selections_df["Strategy"].isin(strat_filter)].copy()
 
 # Prepare clean export DataFrames
-export_cols = [c for c in ["Date", "Time", "League", "Strategy", "Fixture", "Home Odds", "Draw Odds", "Away Odds", "Strength Diff", "Away SoTR"] if c in view_df.columns]
+export_cols = [
+    c for c in [
+        "Date", "Time", "League", "Strategy", "Fixture",
+        "Home Odds", "Draw Odds", "Away Odds",
+        "Strength Diff", "Away SoTR",
+        "H_Col", "A_Col", "DIY_AN", "SoTR_Diff", "Est_Stake",
+    ]
+    if c in view_df.columns
+]
 clean_export = view_df[export_cols].copy()
 
 guardian_export = pd.DataFrame({
@@ -442,20 +494,40 @@ with dl2:
     )
 
 # Easy-to-read mobile selection cards grouped by strategy
+BADGE_COLORS = {
+    "Away Fade": "#10b981",
+    "MAIN HT CS Lay": "#3b82f6",
+    "LTD": "#f59e0b",
+}
+
 for strat in strat_filter:
     sub = view_df[view_df["Strategy"] == strat]
     st.subheader(f"📌 {strat} ({len(sub)})")
     for _, r in sub.iterrows():
-        badge_color = "#10b981" if strat in ("Away Fade", "LTD") else "#3b82f6"
-        sotr_txt = f" · Away SoTR: **{r['Away SoTR']:.2f}**" if pd.notna(r.get("Away SoTR")) else ""
-        diff_txt = f" · Diff: **{r['Strength Diff']:+.1f}**" if pd.notna(r.get("Strength Diff")) else ""
+        badge_color = BADGE_COLORS.get(strat, "#6b7280")
+
+        extra_bits = []
+        if pd.notna(r.get("Strength Diff")):
+            extra_bits.append(f"Diff: <b>{r['Strength Diff']:+.1f}</b>")
+        if pd.notna(r.get("Away SoTR")):
+            extra_bits.append(f"Away SoTR: <b>{r['Away SoTR']:.2f}</b>")
+        if pd.notna(r.get("H_Col")) and pd.notna(r.get("A_Col")):
+            extra_bits.append(f"Form: <b>{r['H_Col']}</b> v <b>{r['A_Col']}</b>")
+        if pd.notna(r.get("DIY_AN")):
+            extra_bits.append(f"DIY_AN: <b>{r['DIY_AN']:+.2f}</b>")
+        if pd.notna(r.get("SoTR_Diff")):
+            extra_bits.append(f"SoTR Diff: <b>{r['SoTR_Diff']:+.3f}</b>")
+        if pd.notna(r.get("Est_Stake")):
+            extra_bits.append(f"Est Stake: <b>£{r['Est_Stake']:.2f}</b>")
+
+        extra_txt = (" &nbsp;·&nbsp; " + " &nbsp;·&nbsp; ".join(extra_bits)) if extra_bits else ""
         st.markdown(
             f"""
             <div style="border-left: 4px solid {badge_color}; padding: 10px 14px; margin-bottom: 8px; background: rgba(128,128,128,0.08); border-radius: 6px;">
                 <div style="font-size: 0.85rem; opacity: 0.8;">{r['Date']} {r['Time']} &nbsp;|&nbsp; {r['League']}</div>
                 <div style="font-size: 1.08rem; font-weight: 600; margin: 2px 0;">{r['Fixture']}</div>
                 <div style="font-size: 0.9rem;">
-                    Odds: <b>{r['Home Odds']}</b> / <b>{r['Draw Odds']}</b> / <b>{r['Away Odds']}</b>{diff_txt}{sotr_txt}
+                    Odds: <b>{fmt_odd(r.get('Home Odds'))}</b> / <b>{fmt_odd(r.get('Draw Odds'))}</b> / <b>{fmt_odd(r.get('Away Odds'))}</b>{extra_txt}
                 </div>
             </div>
             """,
@@ -464,4 +536,3 @@ for strat in strat_filter:
 
 with st.expander("Full Selections Table", expanded=False):
     st.dataframe(clean_export, hide_index=True, use_container_width=True)
-
