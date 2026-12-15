@@ -24,7 +24,7 @@ st.set_page_config(
 
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-# Default winter league source buckets (editable in the app's Settings expander)
+# Amended Winter MAIN bucket (Bundesliga + Premier League only)
 DEFAULT_MAIN_DIVS = ["E0", "D1"]
 DEFAULT_ALT_DIVS = [
     "E2", "E3", "EC", "SC0", "SC1",
@@ -54,6 +54,28 @@ DIV_NAMES = {
     "T1": "Turkish Super Lig",
     "G1": "Greek Super League",
 }
+
+
+# ==============================================================================
+# 0. +50% STEP-COMPOUNDING BANKROLL CALCULATOR
+# ==============================================================================
+def calculate_step_staking(
+    current_bank: float,
+    start_bank: float = 400.0,
+    base_liab: float = 8.0,
+    liab_cap: float = 200.0,
+) -> tuple[int, float, float, float]:
+    """Return (tier, active_liability, next_step_up_bank, step_down_bank)."""
+    if current_bank < start_bank or start_bank <= 0:
+        tier = 0
+    else:
+        tier = int(
+            math.floor(math.log(current_bank / start_bank) / math.log(1.5) + 1e-9)
+        )
+    active_liab = round(min(base_liab * (1.5 ** tier), liab_cap), 2)
+    next_up = round(start_bank * (1.5 ** (tier + 1)), 2)
+    step_down = round(start_bank * (1.5 ** tier), 2) if tier > 0 else 0.0
+    return tier, active_liab, next_up, step_down
 
 
 # ==============================================================================
@@ -388,7 +410,7 @@ def to_csv_bytes(df):
 hdr1, hdr2 = st.columns([4, 1])
 with hdr1:
     st.title("🎯 DIY Football Selections")
-    st.caption("Automated strategy shortlists & one-tap CSV exports")
+    st.caption("Automated strategy shortlists, +50% step-compounding & CSV exports")
 with hdr2:
     st.write("")
     if st.button("🔄 Refresh Live Feed", use_container_width=True):
@@ -413,6 +435,37 @@ with ctrl2:
         "Season Calendar",
         options=["Winter (Sep–May)", "Summer (Apr–Oct)", "All Active"],
         horizontal=True,
+    )
+
+with st.expander("Bankroll & +50% Step-Compounding Manager", expanded=False):
+    b1, b2, b3, b4 = st.columns(4)
+    with b1:
+        start_bank = st.number_input(
+            "Starting Bank (£)", value=400.0, min_value=50.0, step=50.0
+        )
+    with b2:
+        current_bank = st.number_input(
+            "Current Betfair Bank (£)", value=431.0, min_value=10.0, step=10.0
+        )
+    with b3:
+        base_liab = st.number_input(
+            "Base Liability (£)", value=8.0, min_value=1.0, step=1.0
+        )
+    with b4:
+        liab_cap = st.number_input(
+            "Max Liability Cap (£)", value=200.0, min_value=10.0, step=10.0
+        )
+
+    step_tier, active_liability, next_step_bank, step_down_bank = calculate_step_staking(
+        current_bank=current_bank,
+        start_bank=start_bank,
+        base_liab=base_liab,
+        liab_cap=liab_cap,
+    )
+    step_down_txt = f"£{step_down_bank:,.2f}" if step_down_bank > 0 else "None (Tier 0)"
+    st.info(
+        f"**Tier {step_tier}** | Active Guardian Liability: **£{active_liability:,.2f}** "
+        f"| Next +50% Step-Up at: **£{next_step_bank:,.2f}** | Step-Down Floor: **{step_down_txt}**"
     )
 
 with st.expander("Strategy Rules & League Buckets", expanded=False):
@@ -440,11 +493,9 @@ with st.expander("Strategy Rules & League Buckets", expanded=False):
     with c3:
         st.markdown("**Lay the Draw — LTD**")
         enable_ltd = st.checkbox("Include Live LTD Qualifiers", value=True)
-        ltd_liability = st.number_input(
-            "LTD Fixed Liability (£)", value=8.0, min_value=1.0, step=1.0
-        )
         st.caption(
-            f"Winter: SoTR Diff >= 0.10 | Calibrated Summer LTD ({', '.join(SUMMER_LTD_LEAGUES)}): GoR Diff >= 0.10"
+            f"Uses Active Liability (£{active_liability:,.2f}). "
+            f"Winter: SoTR Diff >= 0.10 | Summer ({', '.join(SUMMER_LTD_LEAGUES)}): GoR Diff >= 0.10"
         )
 
 selections_df = pd.DataFrame()
@@ -474,7 +525,7 @@ if data_mode == "Live Auto-Fetch (football-data.co.uk)":
 
         if enable_ltd:
             with st.spinner("Calculating 9-season Elo & SoTR state for LTD..."):
-                ltd_display, _ = get_ltd_qualifiers(liability=ltd_liability)
+                ltd_display, _ = get_ltd_qualifiers(liability=active_liability)
             ltd_rows = format_live_ltd_rows(ltd_display, raw_df)
             if not ltd_rows.empty:
                 parts.append(ltd_rows)
@@ -486,7 +537,7 @@ if data_mode == "Live Auto-Fetch (football-data.co.uk)":
                 af_min_diff=af_min_diff,
                 af_max_gor=af_max_sotr,
                 ht_odds_rng=ht_odds_rng,
-                ltd_liability=ltd_liability,
+                ltd_liability=active_liability,
             )
             total_scanned += s_scanned
             if not s_df.empty:
@@ -550,10 +601,11 @@ st.divider()
 strategies_found = (
     selections_df["Strategy"].unique().tolist() if not selections_df.empty else []
 )
-k1, k2, k3 = st.columns(3)
+k1, k2, k3, k4 = st.columns(4)
 k1.metric("Upcoming Matches Scanned", f"{total_scanned:,}")
 k2.metric("Total Qualifiers", f"{len(selections_df):,}")
-k3.metric("Active Strategies", f"{len(strategies_found)}")
+k3.metric("Active Liability", f"£{active_liability:,.2f}")
+k4.metric("Next +50% Trigger", f"£{next_step_bank:,.2f}")
 
 if selections_df.empty:
     st.info("Zero fixtures qualified under the current rules.")
@@ -597,6 +649,7 @@ guardian_export = pd.DataFrame({
     "Selection": view_df["Target Selection"],
     "Strategy": view_df["Strategy"],
     "Reference Odds": view_df["Key Odds"],
+    "Target Liability": active_liability,
 })
 
 today_tag = datetime.now().strftime("%Y-%m-%d")
