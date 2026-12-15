@@ -1,9 +1,9 @@
 name: Watch Football Data Feeds
 
 on:
-    schedule:
+  schedule:
     - cron: "17,47 * * * *"
-  workflow_dispatch:    # Lets you trigger a test run manually
+  workflow_dispatch:
 
 permissions:
   contents: write
