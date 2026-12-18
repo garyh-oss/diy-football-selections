@@ -55,6 +55,18 @@ DIV_NAMES = {
     "G1": "Greek Super League",
 }
 
+TEAM_DISPLAY_MAP = {
+    "Buyuksehyr": "Basaksehir",
+    # Add any other legacy football-data.co.uk aliases here as you spot them:
+    # "Ein Frankfurt": "Eintracht Frankfurt",
+    # "Nott'm Forest": "Nottingham Forest",
+}
+
+
+def map_display_name(name: str) -> str:
+    clean = str(name).strip()
+    return TEAM_DISPLAY_MAP.get(clean, clean)
+
 
 # ==============================================================================
 # 0. +50% STEP-COMPOUNDING BANKROLL CALCULATOR
@@ -617,6 +629,10 @@ strat_filter = st.multiselect(
     default=strategies_found,
 )
 view_df = selections_df[selections_df["Strategy"].isin(strat_filter)].copy()
+view_df["Home"] = view_df["Home"].map(map_display_name)
+view_df["Away"] = view_df["Away"].map(map_display_name)
+view_df["Fixture"] = view_df["Home"] + " v " + view_df["Away"]
+view_df["Target Selection"] = view_df["Target Selection"].map(map_display_name)
 
 export_cols = [
     c
