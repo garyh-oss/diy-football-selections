@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 
 NTFY_TOPIC = os.environ["NTFY_TOPIC"]
-APP_URL = "https://diy-football-selections.streamlit.app"  # Replace with your Streamlit URL
+APP_URL = "https://diy-football-selections-git-752370378986.europe-west1.run.app"  # Replace with your Streamlit URL
 
 FEEDS = {
     "Upcoming Fixtures & Odds": "https://www.football-data.co.uk/fixtures.csv",
