@@ -1,0 +1,79 @@
+LogID,LoggedAt,Strategy,Div,Date,Time,Home,Away,Side,RefOdds,FlatStake,Status,HT_Score,FT_Score,Result,PnL,Notes
+HT_00_LTD|26/12/2026|Club Brugge|Charleroi,2026-12-28 10:15,HT_00_LTD,B1,26/12/2026,12:30,Club Brugge,Charleroi,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.4
+FH_OVER_05|26/12/2026|Kortrijk|Cercle Brugge,2026-12-28 10:15,FH_OVER_05,B1,26/12/2026,15:00,Kortrijk,Cercle Brugge,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+FH_OVER_05|26/12/2026|RAAL La Louviere|Beveren,2026-12-28 10:15,FH_OVER_05,B1,26/12/2026,19:45,RAAL La Louviere,Beveren,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+FH_OVER_05|26/12/2026|Standard|St. Gilloise,2026-12-28 10:15,FH_OVER_05,B1,26/12/2026,19:45,Standard,St. Gilloise,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+HT_00_LTD|27/12/2026|Anderlecht|St Truiden,2026-12-28 10:15,HT_00_LTD,B1,27/12/2026,12:30,Anderlecht,St Truiden,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.86
+FH_OVER_05|27/12/2026|Genk|Lommel SK,2026-12-28 10:15,FH_OVER_05,B1,27/12/2026,15:00,Genk,Lommel SK,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+HT_00_LTD|27/12/2026|Gent|Antwerp,2026-12-28 10:15,HT_00_LTD,B1,27/12/2026,17:30,Gent,Antwerp,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.72
+FH_OVER_05|27/12/2026|Gent|Antwerp,2026-12-28 10:15,FH_OVER_05,B1,27/12/2026,17:30,Gent,Antwerp,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+FH_OVER_05|27/12/2026|Mechelen|Waregem,2026-12-28 10:15,FH_OVER_05,B1,27/12/2026,18:15,Mechelen,Waregem,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|26/12/2026|Everton|Sunderland,2026-12-28 10:15,FH_OVER_05,E0,26/12/2026,15:00,Everton,Sunderland,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|26/12/2026|Ipswich|Brentford,2026-12-28 10:15,FH_OVER_05,E0,26/12/2026,15:00,Ipswich,Brentford,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=1.00, a_fh=1.00"
+FH_OVER_05|26/12/2026|Tottenham|Bournemouth,2026-12-28 10:15,FH_OVER_05,E0,26/12/2026,15:00,Tottenham,Bournemouth,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+FH_OVER_05|26/12/2026|Hull|Liverpool,2026-12-28 10:15,FH_OVER_05,E0,26/12/2026,17:30,Hull,Liverpool,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|26/12/2026|Newcastle|Man City,2026-12-28 10:15,FH_OVER_05,E0,26/12/2026,20:00,Newcastle,Man City,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+FH_OVER_05|27/12/2026|Coventry|Chelsea,2026-12-28 10:15,FH_OVER_05,E0,27/12/2026,14:00,Coventry,Chelsea,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+FH_OVER_05|27/12/2026|Man United|Nott'm Forest,2026-12-28 10:15,FH_OVER_05,E0,27/12/2026,16:30,Man United,Nott'm Forest,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+FH_OVER_05|27/12/2026|Crystal Palace|Arsenal,2026-12-28 10:15,FH_OVER_05,E0,27/12/2026,19:00,Crystal Palace,Arsenal,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+LTD_GREEN_HOME|26/12/2026|Bolton|Burnley,2026-12-28 10:15,LTD_GREEN_HOME,E1,26/12/2026,12:30,Bolton,Burnley,LAY_DRAW,3.8,8.0,OPEN,,,,,sotr_diff=0.151
+FH_OVER_05|26/12/2026|Bolton|Burnley,2026-12-28 10:15,FH_OVER_05,E1,26/12/2026,12:30,Bolton,Burnley,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=1.00, a_fh=0.75"
+UNDER_25_STALEMATE|26/12/2026|Portsmouth|Watford,2026-12-28 10:15,UNDER_25_STALEMATE,E1,26/12/2026,15:00,Portsmouth,Watford,BACK_UNDER25,1.84,8.0,OPEN,,,,,avg_sot=6.75
+AF_STRICT_SOTR|26/12/2026|QPR|Bristol City,2026-12-28 10:15,AF_STRICT_SOTR,E1,26/12/2026,15:00,QPR,Bristol City,LAY_AWAY,5.1,8.0,OPEN,,,,,"diff=72.0, a_sotr=0.39"
+HT_00_LTD|26/12/2026|QPR|Bristol City,2026-12-28 10:15,HT_00_LTD,E1,26/12/2026,15:00,QPR,Bristol City,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.73
+FH_OVER_05|26/12/2026|QPR|Bristol City,2026-12-28 10:15,FH_OVER_05,E1,26/12/2026,15:00,QPR,Bristol City,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+HT_00_LTD|26/12/2026|West Ham|Norwich,2026-12-28 10:15,HT_00_LTD,E1,26/12/2026,15:00,West Ham,Norwich,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.78
+HT_00_LTD|26/12/2026|Wolves|Swansea,2026-12-28 10:15,HT_00_LTD,E1,26/12/2026,15:00,Wolves,Swansea,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.59
+FH_OVER_05|26/12/2026|Burton|Sheffield Weds,2026-12-28 10:15,FH_OVER_05,E2,26/12/2026,15:00,Burton,Sheffield Weds,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+AF_STRICT_SOTR|26/12/2026|Leicester|AFC Wimbledon,2026-12-28 10:15,AF_STRICT_SOTR,E2,26/12/2026,15:00,Leicester,AFC Wimbledon,LAY_AWAY,10.0,8.0,OPEN,,,,,"diff=201.6, a_sotr=0.42"
+AF_STRICT_SOTR|26/12/2026|Luton|Bromley,2026-12-28 10:15,AF_STRICT_SOTR,E2,26/12/2026,15:00,Luton,Bromley,LAY_AWAY,12.0,8.0,OPEN,,,,,"diff=235.2, a_sotr=0.34"
+FH_OVER_05|26/12/2026|Luton|Bromley,2026-12-28 10:15,FH_OVER_05,E2,26/12/2026,15:00,Luton,Bromley,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=1.00, a_fh=0.75"
+HT_00_LTD|26/12/2026|Milton Keynes Dons|Leyton Orient,2026-12-28 10:15,HT_00_LTD,E2,26/12/2026,15:00,Milton Keynes Dons,Leyton Orient,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.9
+FH_OVER_05|26/12/2026|Milton Keynes Dons|Leyton Orient,2026-12-28 10:15,FH_OVER_05,E2,26/12/2026,15:00,Milton Keynes Dons,Leyton Orient,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+FH_OVER_05|26/12/2026|Oxford|Plymouth,2026-12-28 10:15,FH_OVER_05,E2,26/12/2026,15:00,Oxford,Plymouth,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+FH_OVER_05|26/12/2026|Peterboro|Wycombe,2026-12-28 10:15,FH_OVER_05,E2,26/12/2026,15:00,Peterboro,Wycombe,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+HT_00_LTD|26/12/2026|Barnet|Colchester,2026-12-28 10:15,HT_00_LTD,E3,26/12/2026,15:00,Barnet,Colchester,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.57
+LTD_GREEN_HOME|26/12/2026|Chesterfield|Northampton,2026-12-28 10:15,LTD_GREEN_HOME,E3,26/12/2026,15:00,Chesterfield,Northampton,LAY_DRAW,4.2,8.0,OPEN,,,,,sotr_diff=0.135
+HT_00_LTD|26/12/2026|Chesterfield|Northampton,2026-12-28 10:15,HT_00_LTD,E3,26/12/2026,15:00,Chesterfield,Northampton,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.6
+LTD_GREEN_HOME|26/12/2026|Fleetwood Town|Crewe,2026-12-28 10:15,LTD_GREEN_HOME,E3,26/12/2026,15:00,Fleetwood Town,Crewe,LAY_DRAW,3.8,8.0,OPEN,,,,,sotr_diff=0.235
+HT_00_LTD|26/12/2026|Fleetwood Town|Crewe,2026-12-28 10:15,HT_00_LTD,E3,26/12/2026,15:00,Fleetwood Town,Crewe,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.9
+FH_OVER_05|26/12/2026|Rotherham|Rochdale,2026-12-28 10:15,FH_OVER_05,E3,26/12/2026,15:00,Rotherham,Rochdale,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+FH_OVER_05|26/12/2026|Salford|Grimsby,2026-12-28 10:15,FH_OVER_05,E3,26/12/2026,15:00,Salford,Grimsby,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+LTD_GREEN_HOME|28/12/2026|Carlisle|Hartlepool,2026-12-28 10:15,LTD_GREEN_HOME,EC,28/12/2026,15:00,Carlisle,Hartlepool,LAY_DRAW,4.9,8.0,OPEN,,,,,sotr_diff=0.178
+HT_00_LTD|28/12/2026|Carlisle|Hartlepool,2026-12-28 10:15,HT_00_LTD,EC,28/12/2026,15:00,Carlisle,Hartlepool,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.43
+FH_OVER_05|28/12/2026|Carlisle|Hartlepool,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Carlisle,Hartlepool,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+AF_STRICT_SOTR|28/12/2026|Fylde|Gateshead,2026-12-28 10:15,AF_STRICT_SOTR,EC,28/12/2026,15:00,Fylde,Gateshead,LAY_AWAY,7.4,8.0,OPEN,,,,,"diff=157.9, a_sotr=0.30"
+FH_OVER_05|28/12/2026|Fylde|Gateshead,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Fylde,Gateshead,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+FATIGUE_FADE_AWAY|28/12/2026|Fylde|Gateshead,2026-12-28 10:15,FATIGUE_FADE_AWAY,EC,28/12/2026,15:00,Fylde,Gateshead,LAY_AWAY,7.4,8.0,OPEN,,,,,"h_rest=10d, a_rest=2d"
+HT_00_LTD|28/12/2026|Halifax|Scunthorpe,2026-12-28 10:15,HT_00_LTD,EC,28/12/2026,15:00,Halifax,Scunthorpe,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.64
+FH_OVER_05|28/12/2026|Hornchurch|Boreham Wood,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Hornchurch,Boreham Wood,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+FH_OVER_05|28/12/2026|Sutton|Southend,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Sutton,Southend,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|28/12/2026|Tamworth|Kidderminster,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Tamworth,Kidderminster,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|28/12/2026|Woking|Yeovil,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Woking,Yeovil,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+HT_00_LTD|28/12/2026|Worthing|Aldershot,2026-12-28 10:15,HT_00_LTD,EC,28/12/2026,15:00,Worthing,Aldershot,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.67
+FH_OVER_05|28/12/2026|Worthing|Aldershot,2026-12-28 10:15,FH_OVER_05,EC,28/12/2026,15:00,Worthing,Aldershot,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+HT_00_LTD|29/12/2026|Forest Green|Solihull,2026-12-28 10:15,HT_00_LTD,EC,29/12/2026,19:00,Forest Green,Solihull,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.68
+FH_OVER_05|29/12/2026|Boston Utd|Harrogate,2026-12-28 10:15,FH_OVER_05,EC,29/12/2026,19:45,Boston Utd,Harrogate,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+HT_00_LTD|29/12/2026|Wealdstone|Eastleigh,2026-12-28 10:15,HT_00_LTD,EC,29/12/2026,19:45,Wealdstone,Eastleigh,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.75
+FH_OVER_05|29/12/2026|Wealdstone|Eastleigh,2026-12-28 10:15,FH_OVER_05,EC,29/12/2026,19:45,Wealdstone,Eastleigh,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+HT_00_LTD|26/12/2026|Avellino|Juve Stabia,2026-12-28 10:15,HT_00_LTD,I2,26/12/2026,16:15,Avellino,Juve Stabia,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.88
+FH_OVER_05|27/12/2026|Arezzo|Vicenza,2026-12-28 10:15,FH_OVER_05,I2,27/12/2026,14:00,Arezzo,Vicenza,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+HT_00_LTD|27/12/2026|Catanzaro|Empoli,2026-12-28 10:15,HT_00_LTD,I2,27/12/2026,14:00,Catanzaro,Empoli,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.8
+FH_OVER_05|27/12/2026|Cremonese|Ascoli,2026-12-28 10:15,FH_OVER_05,I2,27/12/2026,14:00,Cremonese,Ascoli,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+AF_STRICT_SOTR|27/12/2026|Mantova|Padova,2026-12-28 10:15,AF_STRICT_SOTR,I2,27/12/2026,14:00,Mantova,Padova,LAY_AWAY,6.2,8.0,OPEN,,,,,"diff=112.4, a_sotr=0.38"
+HT_00_LTD|27/12/2026|Mantova|Padova,2026-12-28 10:15,HT_00_LTD,I2,27/12/2026,14:00,Mantova,Padova,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.55
+FH_OVER_05|27/12/2026|Mantova|Padova,2026-12-28 10:15,FH_OVER_05,I2,27/12/2026,14:00,Mantova,Padova,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+FH_OVER_05|27/12/2026|Sampdoria|Verona,2026-12-28 10:15,FH_OVER_05,I2,27/12/2026,18:30,Sampdoria,Verona,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
+FH_OVER_05|28/12/2026|Maritimo|Sp Braga,2026-12-28 10:15,FH_OVER_05,P1,28/12/2026,18:00,Maritimo,Sp Braga,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=1.00, a_fh=0.75"
+FH_OVER_05|28/12/2026|Porto|Nacional,2026-12-28 10:15,FH_OVER_05,P1,28/12/2026,20:45,Porto,Nacional,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+FH_OVER_05|26/12/2026|Celtic|Motherwell,2026-12-28 10:15,FH_OVER_05,SC0,26/12/2026,15:00,Celtic,Motherwell,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+FH_OVER_05|26/12/2026|Dundee|St Mirren,2026-12-28 10:15,FH_OVER_05,SC0,26/12/2026,15:00,Dundee,St Mirren,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.88"
+FH_OVER_05|26/12/2026|St Johnstone|Aberdeen,2026-12-28 10:15,FH_OVER_05,SC0,26/12/2026,15:00,St Johnstone,Aberdeen,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.88, a_fh=0.75"
+FH_OVER_05|26/12/2026|Kilmarnock|Rangers,2026-12-28 10:15,FH_OVER_05,SC0,26/12/2026,17:45,Kilmarnock,Rangers,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=1.00"
+LTD_GREEN_HOME|27/12/2026|Hearts|Hibernian,2026-12-28 10:15,LTD_GREEN_HOME,SC0,27/12/2026,12:00,Hearts,Hibernian,LAY_DRAW,4.4,8.0,OPEN,,,,,sotr_diff=0.189
+HT_00_LTD|27/12/2026|Hearts|Hibernian,2026-12-28 10:15,HT_00_LTD,SC0,27/12/2026,12:00,Hearts,Hibernian,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.59
+AF_STRICT_SOTR|26/12/2026|Dunfermline|Raith Rvs,2026-12-28 10:15,AF_STRICT_SOTR,SC1,26/12/2026,15:00,Dunfermline,Raith Rvs,LAY_AWAY,6.0,8.0,OPEN,,,,,"diff=92.2, a_sotr=0.44"
+HT_00_LTD|26/12/2026|Dunfermline|Raith Rvs,2026-12-28 10:15,HT_00_LTD,SC1,26/12/2026,15:00,Dunfermline,Raith Rvs,LAY_DRAW_IF_HT00,2.8,8.0,OPEN,,,,,pre_H=1.63
+FH_OVER_05|26/12/2026|Livingston|Stenhousemuir,2026-12-28 10:15,FH_OVER_05,SC1,26/12/2026,15:00,Livingston,Stenhousemuir,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.75"
+AF_STRICT_SOTR|26/12/2026|Partick|Queens Park,2026-12-28 10:15,AF_STRICT_SOTR,SC1,26/12/2026,15:00,Partick,Queens Park,LAY_AWAY,10.0,8.0,OPEN,,,,,"diff=195.3, a_sotr=0.33"
+FH_OVER_05|26/12/2026|Partick|Queens Park,2026-12-28 10:15,FH_OVER_05,SC1,26/12/2026,15:00,Partick,Queens Park,BACK_FH_O05,1.4,8.0,OPEN,,,,,"h_fh=0.75, a_fh=0.88"
