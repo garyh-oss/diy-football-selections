@@ -6,3 +6,6 @@ __pycache__
 .venv
 README.md
 feed_state.json
+shadow_tracker.py
+shadow_log.csv
+shadow_summary.csv
